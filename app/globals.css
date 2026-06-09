@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted font stack fallbacks - no Google Fonts dependency */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #E8C84A;
+  --gold-dim: #A8892A;
+  --gold-pale: #F5E07A;
+  --obsidian: #0A0A0A;
+  --surface: #111111;
+  --surface-2: #181818;
+  --surface-3: #222222;
+  --text-primary: #F5F5F0;
+  --text-secondary: #A0A09A;
+  --text-muted: #606060;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F0;
+  font-family: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #A8892A; border-radius: 2px; }
+
+/* ===== TYPOGRAPHY ===== */
+.font-display {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: 0.05em;
+}
+.font-serif {
+  font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E07A 50%, #A8892A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== GLASS ===== */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212,175,55,0.12);
+}
+.glass-dark {
+  background: rgba(10,10,10,0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+
+/* ===== DIVIDERS ===== */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  opacity: 0.3;
+}
+
+/* ===== SECTION LABEL ===== */
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #D4AF37;
+}
+
+/* ===== BUTTONS ===== */
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37, #A8892A);
+  color: #0A0A0A;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #F5E07A, #D4AF37);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-gold:hover::before { opacity: 1; }
+.btn-gold span { position: relative; z-index: 1; }
+
+.btn-outline-gold {
+  border: 1px solid rgba(212,175,55,0.5);
+  color: #D4AF37;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  transition: all 0.3s ease;
+  background: transparent;
+  cursor: pointer;
+}
+.btn-outline-gold:hover {
+  background: rgba(212,175,55,0.08);
+  border-color: #D4AF37;
+}
+
+/* ===== CARDS ===== */
+.card-glow {
+  transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 40px rgba(212,175,55,0.07), 0 24px 60px rgba(0,0,0,0.6);
+  transform: translateY(-4px);
+}
+
+/* ===== HOVER UNDERLINE ===== */
+.hover-underline-gold {
+  position: relative;
+}
+.hover-underline-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #D4AF37;
+  transition: width 0.3s ease;
+}
+.hover-underline-gold:hover::after { width: 100%; }
+
+/* ===== INPUTS ===== */
+.input-gold {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.2);
+  color: #F5F5F0;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.input-gold:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.08);
+}
+.input-gold::placeholder { color: #606060; }
+
+/* ===== GALLERY ===== */
+.gallery-item { overflow: hidden; position: relative; }
+.gallery-item img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ===== SCHEDULE ===== */
+.schedule-row:hover { background: rgba(212,175,55,0.03); }
+
+/* ===== STARS ===== */
+.star-filled { color: #D4AF37; }
+
+/* ===== BMI BAR ===== */
+.bmi-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444);
+}
+
+/* ===== PRICING POPULAR ===== */
+.pricing-popular {
+  border: 1px solid #D4AF37 !important;
+  background: linear-gradient(180deg, rgba(212,175,55,0.06) 0%, rgba(10,10,10,0) 100%);
+}
+
+/* ===== MARQUEE ===== */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 22s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* ===== FLOAT ANIM ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+/* ===== PULSE GOLD ===== */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(212,175,55,0); }
+}
+.pulse-gold { animation: pulse-gold 2.2s ease-in-out infinite; }
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.45);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.55);
+}
+
+/* ===== TRAINER CARD ===== */
+.trainer-bio-reveal {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.trainer-card-wrap:hover .trainer-bio-reveal {
+  max-height: 80px;
+}
